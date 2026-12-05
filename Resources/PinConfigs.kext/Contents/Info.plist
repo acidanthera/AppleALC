@@ -11130,6 +11130,24 @@
 					<key>WakeVerbReinit</key>
 					<true/>
 				</dict>
+				<dict>
+					<key>AFGLowPowerState</key>
+					<data>AQAAAA==</data>
+					<key>CodecID</key>
+					<integer>283904151</integer>
+					<key>Comment</key>
+					<string>H3C MegaBook 14 ALC897 by yuanshuai2017</string>
+					<key>ConfigData</key>
+					<data>ARccAAEXHQABFx4AARcfQAEnHCABJx0BAScepgEnH5ABRxwQAUcdAQFHHhcBRx+QAVccEQFXHQEBVx4XAVcfkAFnHPABZx0RAWceEQFnH0EBdxzwAXcdEQF3HhEBdx9BAYcc8AGHHREBhx4RAYcfQQGXHPABlx0RAZceEQGXH0EBpxzwAacdEQGnHhEBpx9BAbcc8AG3HREBtx4RAbcfQQHHHPABxx0RAcceEQHHH0EB1xwpAdcdAAHXHiIB1x9AAecc8AHnHREB5x4RAecfQQH3HPAB9x0RAfceEQH3H0EBRwwC</data>
+					<key>FuncGroup</key>
+					<integer>1</integer>
+					<key>LayoutID</key>
+					<integer>24</integer>
+					<key>WakeConfigData</key>
+					<data>AUcMAg==</data>
+					<key>WakeVerbReinit</key>
+					<true/>
+				</dict>
 			</array>
 			<key>IOClass</key>
 			<string>AppleALC</string>
