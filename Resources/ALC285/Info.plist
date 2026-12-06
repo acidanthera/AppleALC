@@ -84,6 +84,14 @@
 				<key>Path</key>
 				<string>layout88.xml.zlib</string>
 			</dict>
+			<dict>
+				<key>Comment</key>
+				<string>Realtek ALC285 for HP EliteBook x360 1040 G8 by Ultimum2000</string>
+				<key>Id</key>
+				<integer>41</integer>
+				<key>Path</key>
+				<string>layout41.xml.zlib</string>
+			</dict>
 		</array>
 		<key>Platforms</key>
 		<array>
@@ -158,6 +166,14 @@
 				<integer>88</integer>
 				<key>Path</key>
 				<string>Platforms88.xml.zlib</string>
+			</dict>
+			<dict>
+				<key>Comment</key>
+				<string>Realtek ALC285 for HP EliteBook x360 1040 G8 by Ultimum2000</string>
+				<key>Id</key>
+				<integer>41</integer>
+				<key>Path</key>
+				<string>Platforms41.xml.zlib</string>
 			</dict>
 		</array>
 	</dict>
