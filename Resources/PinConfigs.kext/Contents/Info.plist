@@ -10536,6 +10536,24 @@
 					<key>AFGLowPowerState</key>
 					<data>AwAAAA==</data>
 					<key>Codec</key>
+					<string>Realtek ALC285 for HP EliteBook x360 1040 G8 by Ultimum2000</string>
+					<key>CodecID</key>
+					<integer>283902597</integer>
+					<key>ConfigData</key>
+					<data>AZccAAGXHRABlx6LAZcfAQEnHBABJx0BAScepgEnH5ACFxwgAhcdEAIXHisCFx8BAhcMAgF3HEABdx0BAXceFwF3H5ABRxwwAUcdAQFHHhcBRx+QAUcMAgFHB0ABQ7AAAgUAZQIEAAA=</data>
+					<key>FuncGroup</key>
+					<integer>1</integer>
+					<key>LayoutID</key>
+					<integer>41</integer>
+					<key>WakeConfigData</key>
+					<data>AhcMAgFHDAIBRwdAAUOwAAIFAGUCBAAA</data>
+					<key>WakeVerbReinit</key>
+					<true/>
+				</dict>
+				<dict>
+					<key>AFGLowPowerState</key>
+					<data>AwAAAA==</data>
+					<key>Codec</key>
 					<string>Realtek ALC235 for Lenovo M920x by meloay</string>
 					<key>CodecID</key>
 					<integer>283902517</integer>
