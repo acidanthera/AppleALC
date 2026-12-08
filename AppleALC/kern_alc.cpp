@@ -733,6 +733,7 @@ void AlcEnabler::patchPinConfig(IOService *hdaCodec, IORegistryEntry *configDevi
 		}
 
 		if (appleLayout && analogCodec && analogLayout) {
+			bool matchedPinConfig = false;
 			auto configList = OSDynamicCast(OSArray, alcSelf->getProperty("HDAConfigDefault"));
 			if (configList) {
 				unsigned int total = configList->getCount();
@@ -782,6 +783,7 @@ void AlcEnabler::patchPinConfig(IOService *hdaCodec, IORegistryEntry *configDevi
 						configDevice->setProperty("HDAConfigDefault", arr);
 						newConfig->retain();
 						arr->release();
+						matchedPinConfig = true;
 					}
 
 					if (!reinit) {
@@ -821,6 +823,19 @@ void AlcEnabler::patchPinConfig(IOService *hdaCodec, IORegistryEntry *configDevi
 				}
 			} else {
 				SYSLOG("alc", "invalid HDAConfigDefault, pinconfigs are broken");
+			}
+
+			// When layout-id is overridden, AppleHDAHardwareConfigDriver still holds Apple's own
+			// HDAConfigDefault and PostConstructionInitialization overrides for the spoofed layout.
+			// Strip them so foreign Mac pin configs (e.g. CS4206 layout 90/7 clobbering pin 0x09)
+			// do not apply to codecs without a matching AppleALC PinConfigs entry.
+			if (layoutIdIsOverridden && appleLayout == layoutIdOverride) {
+				configDevice->removeProperty("PostConstructionInitialization");
+				if (!matchedPinConfig) {
+					DBGLOG("alc", "clearing unmatched Apple HDAConfigDefault for overridden layout %u (codec %08X, layout %u)",
+						appleLayout, analogCodec, analogLayout);
+					configDevice->removeProperty("HDAConfigDefault");
+				}
 			}
 		}
 	}
