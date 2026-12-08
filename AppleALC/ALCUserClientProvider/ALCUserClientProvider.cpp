@@ -53,6 +53,10 @@ bool ALCUserClientProvider::start(IOService* provider) {
 }
 
 void ALCUserClientProvider::stop(IOService* provider) {
+	// A user client that is still open keeps this provider alive after the codec
+	// is gone, so refuse further verbs instead of using a stale codec pointer.
+	readyForVerbs = false;
+	hdaCodecDevice = nullptr;
 	super::stop(provider);
 }
 
