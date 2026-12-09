@@ -1,5 +1,8 @@
 AppleALC Changelog
 ==================
+#### v1.9.9
+- Fixed ALC285 layout-id 33 front speakers on ASUS ROG Zephyrus G14 2022 (clear COEF 0x10 bit 9)
+
 #### v1.9.8
 - Added ALC255/ALC3234 layout-id 89 for Dell OptiPlex 3060 MFF by Lorys89
 - Added ALC298 layout-id 98 for Lenovo Yoga 9 15IMH5 by sunbo
