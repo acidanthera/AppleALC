@@ -40,9 +40,9 @@
 				<key>Comment</key>
 				<string>Conexant CX11970 (CX8400) for Huawei MateBook 16 (Ryzen 7 5800H) by brkbrlz16</string>
 				<key>Id</key>
-				<integer>15</integer>
+				<integer>16</integer>
 				<key>Path</key>
-				<string>layout15.xml.zlib</string>
+				<string>layout16.xml.zlib</string>
 			</dict>
 		</array>
 		<key>Platforms</key>
@@ -75,9 +75,9 @@
 				<key>Comment</key>
 				<string>Conexant CX11970 (CX8400) for Huawei MateBook 16 (Ryzen 7 5800H) by brkbrlz16</string>
 				<key>Id</key>
-				<integer>15</integer>
+				<integer>16</integer>
 				<key>Path</key>
-				<string>Platforms15.xml.zlib</string>
+				<string>Platforms16.xml.zlib</string>
 			</dict>
 		</array>
 	</dict>
