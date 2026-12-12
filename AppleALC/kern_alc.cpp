@@ -322,10 +322,17 @@ void AlcEnabler::updateDeviceProperties(IORegistryEntry *hdaService, DeviceInfo 
 	if (info->firmwareVendor != DeviceInfo::FirmwareVendor::Apple || hdaService->getProperty("use-apple-layout-id") != nullptr) {
 		hdaService->setProperty("layout-id", &info->reportedLayoutId, sizeof(info->reportedLayoutId));
 #ifdef HAVE_ANALOG_AUDIO
-		layoutIdIsOverridden = true;
-		layoutIdOverride = info->reportedLayoutId;
+		if (isAnalog) {
+			layoutIdIsOverridden = true;
+			layoutIdOverride = info->reportedLayoutId;
+			analogAppleLayout = info->reportedLayoutId;
+		}
 #endif
 	}
+#ifdef HAVE_ANALOG_AUDIO
+	if (isAnalog && !layoutIdIsOverridden)
+		WIOKit::getOSDataValue(hdaService, "layout-id", analogAppleLayout);
+#endif
 
 	// Pass onboard-X if requested.
 	if (hdaGfx)
@@ -560,8 +567,14 @@ void AlcEnabler::processKext(KernelPatcher &patcher, size_t index, mach_vm_addre
 		
 		// 10.6.8 to 10.7.5, and early versions of 10.8 do not use zlib compression for resources
 		isAppleHDAZlib = getKernelVersion() >= KernelVersion::Mavericks || patcher.solveSymbol(index, "__Z24AppleHDA_zlib_uncompressPhPmPKhm") != 0;
-		if (!isAppleHDAZlib)
+		if (isAppleHDAZlib) {
+			orgZlibUncompress = 0;
+			KernelPatcher::RouteRequest requestZlib("__Z24AppleHDA_zlib_uncompressPhPmPKhm", zlibUncompress, orgZlibUncompress);
+			if (!patcher.routeMultiple(index, &requestZlib, 1, address, size))
+				patcher.clearError();
+		} else {
 			patcher.clearError();
+		}
 
 		// 10.4 contains the platforms and layouts in AppleHDA directly
 		if (getKernelVersion() == KernelVersion::Tiger) {
@@ -733,6 +746,7 @@ void AlcEnabler::patchPinConfig(IOService *hdaCodec, IORegistryEntry *configDevi
 		}
 
 		if (appleLayout && analogCodec && analogLayout) {
+			bool matchedPinConfig = false;
 			auto configList = OSDynamicCast(OSArray, alcSelf->getProperty("HDAConfigDefault"));
 			if (configList) {
 				unsigned int total = configList->getCount();
@@ -782,6 +796,7 @@ void AlcEnabler::patchPinConfig(IOService *hdaCodec, IORegistryEntry *configDevi
 						configDevice->setProperty("HDAConfigDefault", arr);
 						newConfig->retain();
 						arr->release();
+						matchedPinConfig = true;
 					}
 
 					if (!reinit) {
@@ -821,6 +836,19 @@ void AlcEnabler::patchPinConfig(IOService *hdaCodec, IORegistryEntry *configDevi
 				}
 			} else {
 				SYSLOG("alc", "invalid HDAConfigDefault, pinconfigs are broken");
+			}
+
+			// When layout-id is overridden, AppleHDAHardwareConfigDriver still holds Apple's own
+			// HDAConfigDefault and PostConstructionInitialization overrides for the spoofed layout.
+			// Strip them so foreign Mac pin configs (e.g. CS4206 layout 90/7 clobbering pin 0x09)
+			// do not apply to codecs without a matching AppleALC PinConfigs entry.
+			if (layoutIdIsOverridden && appleLayout == layoutIdOverride) {
+				configDevice->removeProperty("PostConstructionInitialization");
+				if (!matchedPinConfig) {
+					DBGLOG("alc", "clearing unmatched Apple HDAConfigDefault for overridden layout %u (codec %08X, layout %u)",
+						appleLayout, analogCodec, analogLayout);
+					configDevice->removeProperty("HDAConfigDefault");
+				}
 			}
 		}
 	}
@@ -863,6 +891,30 @@ void AlcEnabler::platformLoadCallback(uint32_t requestTag, kern_return_t result,
 	FunctionCast(platformLoadCallback, callbackAlc->orgPlatformLoadCallback)(requestTag, result, resourceData, resourceDataLength, context);
 }
 
+int AlcEnabler::zlibUncompress(uint8_t *dest, unsigned long *destLen, const uint8_t *source, unsigned long sourceLen) {
+	unsigned long capacity = destLen ? *destLen : 0;
+	int ret = FunctionCast(zlibUncompress, callbackAlc->orgZlibUncompress)(dest, destLen, source, sourceLen);
+	if (source != nullptr && (source == callbackAlc->lastLayoutResource || source == callbackAlc->lastPlatformResource)) {
+		bool isLayout = source == callbackAlc->lastLayoutResource;
+		if (ret == 0) {
+			DBGLOG("alc", "AppleHDA %s decompressed %lu/%lu bytes (apple-layout-id %u, alc-layout-id %u)",
+				isLayout ? "layout" : "platform", destLen ? *destLen : 0UL, capacity,
+				callbackAlc->analogAppleLayout, callbackAlc->lastAnalogLayout);
+		} else if (ret == ZlibBufError && isLayout) {
+			SYSLOG("alc", "AppleHDA layout decompression buffer too small (%lu bytes, compressed %lu bytes, apple-layout-id %u, alc-layout-id %u); choose an apple-layout-id with a larger buffer (e.g. default 7)",
+				capacity, sourceLen, callbackAlc->analogAppleLayout, callbackAlc->lastAnalogLayout);
+		} else if (ret == ZlibBufError) {
+			SYSLOG("alc", "AppleHDA platform decompression buffer too small (%lu bytes, compressed %lu bytes, alc-layout-id %u)",
+				capacity, sourceLen, callbackAlc->lastAnalogLayout);
+		} else {
+			SYSLOG("alc", "AppleHDA %s decompression failed with error %d (buffer %lu bytes, compressed %lu bytes, apple-layout-id %u, alc-layout-id %u)",
+				isLayout ? "layout" : "platform", ret, capacity, sourceLen,
+				callbackAlc->analogAppleLayout, callbackAlc->lastAnalogLayout);
+		}
+	}
+	return ret;
+}
+
 void AlcEnabler::updateResource(Resource type, kern_return_t &result, const void * &resourceData, uint32_t &resourceDataLength) {
 	DBGLOG("alc", "resource-request arrived %s", type == Resource::Platform ? "platform" : "layout");
 
@@ -898,6 +950,11 @@ void AlcEnabler::updateResource(Resource type, kern_return_t &result, const void
 					} else {
 						resourceData = fi.data;
 						resourceDataLength = fi.dataLength;
+						if (type == Resource::Layout)
+							lastLayoutResource = fi.data;
+						else
+							lastPlatformResource = fi.data;
+						lastAnalogLayout = controllers[codecs[i]->controller]->layout;
 					}
 					result = kOSReturnSuccess;
 					break;
