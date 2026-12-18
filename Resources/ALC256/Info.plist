@@ -276,7 +276,16 @@
 				<key>Path</key>
 				<string>layout41.xml.zlib</string>
 			</dict>
-		</array>
+		
+<dict>
+				<key>Comment</key>
+				<string>FA507UV - Realtek ALC256 custom (Linux codec dump)</string>
+				<key>Id</key>
+				<integer>26</integer>
+				<key>Path</key>
+				<string>layout26.xml.zlib</string>
+			</dict>
+</array>
 		<key>Platforms</key>
 		<array>
 			<dict>
@@ -543,7 +552,16 @@
 				<key>Path</key>
 				<string>Platforms41.xml.zlib</string>
 			</dict>
-		</array>
+		
+<dict>
+				<key>Comment</key>
+				<string>FA507UV - Realtek ALC256 custom (Linux codec dump)</string>
+				<key>Id</key>
+				<integer>26</integer>
+				<key>Path</key>
+				<string>layout26.xml.zlib</string>
+			</dict>
+</array>
 	</dict>
 	<key>Patches</key>
 	<array>
