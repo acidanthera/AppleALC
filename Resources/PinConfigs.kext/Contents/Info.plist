@@ -11130,7 +11130,34 @@
 					<key>WakeVerbReinit</key>
 					<true/>
 				</dict>
-			</array>
+			
+<dict>
+					<key>Codec</key>
+					<string>FA507UV - Realtek ALC256 (SUBSYS_10431C23)</string>
+					<key>CodecID</key>
+					<integer>283902550</integer>
+					<key>ConfigData</key>
+					<data>
+					AUccEAFHHWEBRx4QAUcfkAIXHCACFx1xAhce
+					IQIXHwEBlxwwAZcdMQGXHoEBlx8BAaccQAGn
+					HTEBpx6BAacfAQEnHDABJx0BAScepgEnH5AB
+					NxzwATcdAAE3HgABNx9AAYcc8AGHHQABhx4A
+					AYcfQAG3HPABtx0AAbceAAG3H0ABtwwCAdcc
+					8AHXHQAB1x4AAdcfQAHnHPAB5x0AAeceAAHn
+					H0ACBQAQAgQAIAIFAEUCBFCJ
+					</data>
+					<key>FuncGroup</key>
+					<integer>1</integer>
+					<key>LayoutID</key>
+					<integer>26</integer>
+					<key>WakeConfigData</key>
+					<data>
+					AbcMAgGXByA=
+					</data>
+					<key>WakeVerbReinit</key>
+					<true/>
+				</dict>
+</array>
 			<key>IOClass</key>
 			<string>AppleALC</string>
 			<key>IOMatchCategory</key>
