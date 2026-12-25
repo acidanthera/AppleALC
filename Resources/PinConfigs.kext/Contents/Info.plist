@@ -11130,6 +11130,24 @@
 					<key>WakeVerbReinit</key>
 					<true/>
 				</dict>
+				<dict>
+					<key>AFGLowPowerState</key>
+					<data>AwAAAA==</data>
+					<key>Codec</key>
+					<string>ALC287 for Lenovo Legion 7 16ACHg6 by hoaug-tran</string>
+					<key>CodecID</key>
+					<integer>283902599</integer>
+					<key>ConfigData</key>
+					<data>ASccQAEnHQEBJx6gAScfkAF3HBABdx0BAXceFwF3H5ABlxwwAZcdEAGXHoEBlx8DAhccIAIXHRACFx4hAhcfAwEnByABlwckAUcMAgIXDAICVwEAAgUACAIESrc=</data>
+					<key>FuncGroup</key>
+					<integer>1</integer>
+					<key>LayoutID</key>
+					<integer>16</integer>
+					<key>WakeConfigData</key>
+					<data>AScHIAGXByQBRwwCAhcMAgJXAQACBQAIAgRKtw==</data>
+					<key>WakeVerbReinit</key>
+					<true/>
+				</dict>
 			</array>
 			<key>IOClass</key>
 			<string>AppleALC</string>
