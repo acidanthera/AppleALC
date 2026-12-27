@@ -86,6 +86,14 @@
 			</dict>
 			<dict>
 				<key>Comment</key>
+				<string>ASUS ZenBook Pro Duo 15 OLED UX582LR</string>
+				<key>Id</key>
+				<integer>58</integer>
+				<key>Path</key>
+				<string>layout58.xml.zlib</string>
+			</dict>
+			<dict>
+				<key>Comment</key>
 				<string>KKKIIINNN - Realtek ALC294 for ASUS X542UQR</string>
 				<key>Id</key>
 				<integer>66</integer>
@@ -174,6 +182,14 @@
 				<integer>44</integer>
 				<key>Path</key>
 				<string>Platforms44.xml.zlib</string>
+			</dict>
+			<dict>
+				<key>Comment</key>
+				<string>ASUS ZenBook Pro Duo 15 OLED UX582LR</string>
+				<key>Id</key>
+				<integer>58</integer>
+				<key>Path</key>
+				<string>Platforms58.xml.zlib</string>
 			</dict>
 			<dict>
 				<key>Comment</key>
