@@ -70,6 +70,14 @@
 			</dict>
 			<dict>
 				<key>Comment</key>
+				<string>XingKong746 - Realtek ALC256 for RedmiBook Pro 15 2022</string>
+				<key>Id</key>
+				<integer>18</integer>
+				<key>Path</key>
+				<string>Layout18.xml.zlib</string>
+			</dict>
+			<dict>
+				<key>Comment</key>
 				<string>Wanwu - Realtek ALC256 (3246) for MateBook X Pro 2019</string>
 				<key>Id</key>
 				<integer>19</integer>
@@ -334,6 +342,14 @@
 				<integer>17</integer>
 				<key>Path</key>
 				<string>Platforms17.xml.zlib</string>
+			</dict>
+			<dict>
+				<key>Comment</key>
+				<string>XingKong746 - Realtek ALC256 for RedmiBook Pro 15 2022</string>
+				<key>Id</key>
+				<integer>18</integer>
+				<key>Path</key>
+				<string>Platforms18.xml.zlib</string>
 			</dict>
 			<dict>
 				<key>Comment</key>

@@ -2357,6 +2357,24 @@
 				<dict>
 					<key>AFGLowPowerState</key>
 					<data>AwAAAA==</data>
+					<key>CodecID</key>
+					<integer>283902550</integer>
+					<key>CodecName</key>
+					<string>XingKong746 - Realtek ALC256 for RedmiBook Pro 15 2022</string>
+					<key>ConfigData</key>
+					<data>AUccIAFHHSEBRx4XAUcflgFHDAICBQAQAgQAIAIXHBACFx0QAhceKwIXHwMCFwwCAgUABgIEYQQBlxwwAZcdEAGXHqsBlx8DAZcHIQIFAEUCBNSJAgUAGwIEDmsBJxzwAScdAAEnHgABJx9AATcc8AE3HQABNx4AATcfQAGHHPABhx0AAYceAAGHH0ABpxzwAacdAAGnHgABpx9AAbcc8AG3HQABtx4AAbcfQAHXHPAB1x0AAdceAAHXH0AB5xzwAecdAAHnHgAB5x9A</data>
+					<key>FuncGroup</key>
+					<integer>1</integer>
+					<key>LayoutID</key>
+					<integer>18</integer>
+					<key>WakeConfigData</key>
+					<data>AUcMAgIFABACBAAgAhcMAgIFAAYCBGEEAZcHIQIFAEUCBNSJAgUAGwIEDms=</data>
+					<key>WakeVerbReinit</key>
+					<true/>
+				</dict>
+				<dict>
+					<key>AFGLowPowerState</key>
+					<data>AwAAAA==</data>
 					<key>Codec</key>
 					<string>Andres ZeroCross for Asus AIO PC V222UAK-WA541T</string>
 					<key>CodecID</key>
