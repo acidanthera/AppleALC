@@ -31,6 +31,110 @@
 				<dict>
 					<key>AFGLowPowerState</key>
 					<data>AwAAAA==</data>
+					<key>Codec</key>
+					<string>ALC287 for Lenovo Legion 7 16ACHg6 by hoaug-tran</string>
+					<key>CodecID</key>
+					<integer>283902599</integer>
+					<key>ConfigData</key>
+					<data>ASccQAEnHQEBJx6gAScfkAF3HBABdx0BAXceFwF3H5ABlxwwAZcdEAGXHoEBlx8DAhccIAIXHRACFx4hAhcfAwEnByABlwckAUcMAgIXDAICVwEAAgUACAIESrc=</data>
+					<key>FuncGroup</key>
+					<integer>1</integer>
+					<key>LayoutID</key>
+					<integer>16</integer>
+					<key>WakeConfigData</key>
+					<data>AScHIAGXByQBRwwCAhcMAgJXAQACBQAIAgRKtw==</data>
+					<key>WakeVerbReinit</key>
+					<true/>
+				</dict>
+				<dict>
+					<key>CodecID</key>
+					<integer>283902569</integer>
+					<key>Comment</key>
+					<string>ALC269VC for Clevo NH50RA (i5-9300H) by Tang1124</string>
+					<key>ConfigData</key>
+					<data>ASccQAEnHQEBJx6mAScfkAFHHBABRx0BAUceFwFHH5ABRwwCAVccIAFXHRABVx4hAVcfAgFXDAIBhxwwAYcdEAGHHqEBhx8CAZcc8AGXHREBlx4RAZcfQQGnHPABpx0RAaceEQGnH0EBtxzwAbcdEQG3HhEBtx9BAecc8AHnHREB5x4RAecfQQ==</data>
+					<key>FuncGroup</key>
+					<integer>1</integer>
+					<key>LayoutID</key>
+					<integer>269</integer>
+					<key>WakeConfigData</key>
+					<data>AUcMAgFXDAI=</data>
+					<key>WakeVerbReinit</key>
+					<true/>
+				</dict>
+				<dict>
+					<key>AFGLowPowerState</key>
+					<data>AwAAAA==</data>
+					<key>Codec</key>
+					<string>Conexant CX11970 (CX8400) for Huawei MateBook 16 (Ryzen 7 5800H) by brkbrlz16</string>
+					<key>CodecID</key>
+					<integer>351346896</integer>
+					<key>ConfigData</key>
+					<data>AYccQAGHHRABhx4hAYcfAwGHDAIBlxwwAZcdEAGXHoEBlx8DAdccEAHXHQEB1x4XAdcfkQHXDAIBlwck</data>
+					<key>FuncGroup</key>
+					<integer>1</integer>
+					<key>LayoutID</key>
+					<integer>16</integer>
+					<key>WakeConfigData</key>
+					<data>AYcMAgHXDAIBlwck</data>
+					<key>WakeVerbReinit</key>
+					<true/>
+				</dict>
+				<dict>
+					<key>AFGLowPowerState</key>
+					<data>AQAAAA==</data>
+					<key>CodecID</key>
+					<integer>283904151</integer>
+					<key>Comment</key>
+					<string>H3C MegaBook 14 ALC897 by yuanshuai2017</string>
+					<key>ConfigData</key>
+					<data>ARccAAEXHQABFx4AARcfQAEnHCABJx0BAScepgEnH5ABRxwQAUcdAQFHHhcBRx+QAVccEQFXHQEBVx4XAVcfkAFnHPABZx0RAWceEQFnH0EBdxzwAXcdEQF3HhEBdx9BAYcc8AGHHREBhx4RAYcfQQGXHPABlx0RAZceEQGXH0EBpxzwAacdEQGnHhEBpx9BAbcc8AG3HREBtx4RAbcfQQHHHPABxx0RAcceEQHHH0EB1xwpAdcdAAHXHiIB1x9AAecc8AHnHREB5x4RAecfQQH3HPAB9x0RAfceEQH3H0EBRwwC</data>
+					<key>FuncGroup</key>
+					<integer>1</integer>
+					<key>LayoutID</key>
+					<integer>24</integer>
+					<key>WakeConfigData</key>
+					<data>AUcMAg==</data>
+					<key>WakeVerbReinit</key>
+					<true/>
+				</dict>
+				<dict>
+					<key>AFGLowPowerState</key>
+					<data>AwAAAA==</data>
+					<key>Codec</key>
+					<string>bygadd - Realtek ALC294 for ASUS ROG STRIX G731GT-H7114</string>
+					<key>CodecID</key>
+					<integer>283902612</integer>
+					<key>ConfigData</key>
+					<data>ASccMAEnHQEBJx6mAScfkAE3HAABNx0AATceAAE3H0ABRxwQAUcdAQFHHhcBRx+QAVcc8AFXHREBVx4RAVcfQQFnHPABZx0RAWceEQFnH0EBdxzwAXcdEQF3HhEBdx9BAYcc8AGHHREBhx4RAYcfQQGXHCABlx0QAZcegQGXHwQBpxzwAacdEQGnHhEBpx9BAbcc8AG3HREBtx4RAbcfQQHXHC0B1x2aAdceZwHXH0AB5xzwAecdEQHnHhEB5x9BAfcc8AH3HREB9x4RAfcfQQIXHCACFx0QAhceIQIXHwMBRwwCAhcMAgIXAQECRwEAAUcHQAIXB8ABJwcgAZcHJAIXCIM=</data>
+					<key>FuncGroup</key>
+					<integer>1</integer>
+					<key>LayoutID</key>
+					<integer>29</integer>
+					<key>WakeConfigData</key>
+					<data>AUcMAgIXDAICFwEBAkcBAAFHB0ACFwfAAScHIAGXByQCFwiD</data>
+					<key>WakeVerbReinit</key>
+					<true/>
+				</dict>
+				<dict>
+					<key>AFGLowPowerState</key>
+					<data>AwAAAA==</data>
+					<key>Codec</key>
+					<string>Ardaninho - Conexant SN6140 for Lenovo IdeaPad Slim 5 14AHP10</string>
+					<key>CodecID</key>
+					<integer>351346567</integer>
+					<key>ConfigData</key>
+					<data>AWccQAFnHRABZx4hAWcfAwF3HBABdx0BAXceFwF3H5EBlxwwAZcdEAGXHqEBlx8DAaccIAGnHQEBpx6mAacflQFnDAIBdwwC</data>
+					<key>FuncGroup</key>
+					<integer>1</integer>
+					<key>LayoutID</key>
+					<integer>11</integer>
+					<key>WakeConfigData</key>
+					<data>AWcMAgF3DAI=</data>
+				</dict>
+				<dict>
+					<key>AFGLowPowerState</key>
+					<data>AwAAAA==</data>
 					<key>CodecID</key>
 					<integer>283906408</integer>
 					<key>CodecName</key>
@@ -61,6 +165,24 @@
 					<integer>97</integer>
 					<key>WakeConfigData</key>
 					<data>AUcMAgIXDAI=</data>
+					<key>WakeVerbReinit</key>
+					<true/>
+				</dict>
+				<dict>
+					<key>AFGLowPowerState</key>
+					<data>AwAAAA==</data>
+					<key>CodecID</key>
+					<integer>283904151</integer>
+					<key>Comment</key>
+					<string>Realtek ALC897 for ASUS TUF GAMING Z690-PLUS WIFI D4</string>
+					<key>ConfigData</key>
+					<data>ARccQAEXHQABFx43ARcfQAEnHEABJx3AASceFwEnH0ABRxwQAUcdQAFHHgEBRx8BAVccEgFXHRABVx4BAVcfAQFnHBEBZx1gAWceAQFnHwEBdxwAAXcdAAF3HhcBdx9AAYccIAGHHZABhx6hAYcfkQGXHEABlx2QAZceoQGXH5IBpxxgAacdMAGnHoEBpx8BAbccIAG3HUABtx4hAbcfAgHHHPABxx0RAcceEQHHH0EB1xwBAdcd1gHXHiUB1x9AAeccUAHnHWEB5x5FAecfAQH3HPAB9x0RAfceEQH3H0EBRwwCAbcMAg==</data>
+					<key>FuncGroup</key>
+					<integer>1</integer>
+					<key>LayoutID</key>
+					<integer>14</integer>
+					<key>WakeConfigData</key>
+					<data>AUcMAgG3DAI=</data>
 					<key>WakeVerbReinit</key>
 					<true/>
 				</dict>
@@ -898,6 +1020,24 @@
 					<key>AFGLowPowerState</key>
 					<data>AwAAAA==</data>
 					<key>Codec</key>
+					<string>Realtek ALC230 for Lenovo B330-15IKBR (BIOS pins) by maiconjs</string>
+					<key>CodecID</key>
+					<integer>283902512</integer>
+					<key>ConfigData</key>
+					<data>AUccEAFHHQEBRx4XAUcfkAFHDAICFxwgAhcdEAIXHiECFx8EAhcMAgEnHDABJx0BAScepgEnH5ABlxxAAZcdEAGXHoEBlx8E</data>
+					<key>FuncGroup</key>
+					<integer>1</integer>
+					<key>LayoutID</key>
+					<integer>21</integer>
+					<key>WakeConfigData</key>
+					<data>AUcMAgIXDAIBlwcl</data>
+					<key>WakeVerbReinit</key>
+					<true/>
+				</dict>
+				<dict>
+					<key>AFGLowPowerState</key>
+					<data>AwAAAA==</data>
+					<key>Codec</key>
 					<string>Mirone - Realtek ALC233</string>
 					<key>CodecID</key>
 					<integer>283902515</integer>
@@ -1096,13 +1236,13 @@
 					<key>CodecID</key>
 					<integer>283902517</integer>
 					<key>ConfigData</key>
-					<data>ASccIAEnHQEBJx6mAScfkAGXHDABlx6nAZcfAA==</data>
+					<data>ASccIAEnHQEBJx6mAScfkAGXHDABlx6nAZcfAAIFAEUCBNSJAgUAGwIEDCsFdQADBXSOpgGXByQCFwwC</data>
 					<key>FuncGroup</key>
 					<integer>1</integer>
 					<key>LayoutID</key>
 					<integer>8</integer>
 					<key>WakeConfigData</key>
-					<data></data>
+					<data>AgUARQIE1IkCBQAbAgQMKwV1AAMFdI6mAZcHJAIXDAI=</data>
 					<key>WakeVerbReinit</key>
 					<true/>
 				</dict>
@@ -4560,6 +4700,20 @@
 					<key>AFGLowPowerState</key>
 					<data>AwAAAA==</data>
 					<key>Codec</key>
+					<string>Acer Aspire E5-572G (ALC283)</string>
+					<key>CodecID</key>
+					<integer>283902595</integer>
+					<key>ConfigData</key>
+					<data>ASccEAEnHQEBJx6gAScfkAFHHEABRx0BAUceFwFHH5ABRwwCAXcc8AF3HQABdx4AAXcfQAGHHPABhx0AAYceAAGHH0ABlxxgAZcdMAGXHqsBlx8BAacc8AGnHQABpx4AAacfQAG3HPABtx0AAbceAAG3H0AB1xzwAdcdAAHXHgAB1x9AAecc8AHnHQAB5x4AAecfQAIXHHACFx1AAhceKwIXHwEBlwclAZcMAgIXDAI=</data>
+					<key>FuncGroup</key>
+					<integer>1</integer>
+					<key>LayoutID</key>
+					<integer>99</integer>
+				</dict>
+				<dict>
+					<key>AFGLowPowerState</key>
+					<data>AwAAAA==</data>
+					<key>Codec</key>
 					<string>Mirone - Realtek ALC283</string>
 					<key>CodecID</key>
 					<integer>283902595</integer>
@@ -4792,15 +4946,33 @@
 					<key>CodecID</key>
 					<integer>283902597</integer>
 					<key>CodecName</key>
+					<string>Realtek ALC285 for ROG-Zephyrus-G16 (GU605)</string>
+					<key>ConfigData</key>
+					<data>AScccAEnHQEBJx6mAScfkAE3HPABNx0AATceAAE3H0ABRxxAAUcdAQFHHhcBRx+QAUcMAgFnHPABZx0AAWceAAFnH0ABdxxBAXcdAQF3HhcBdx+QAYcc8AGHHQABhx4AAYcfQAGXHCABlx0QAZceiwGXHwIBpxzwAacdAAGnHgABpx9AAbcc8AG3HQABtx4AAbcfQAG3DAIB1xzwAdcdAAHXHgAB1x9AAecc8AHnHQAB5x4AAecfQAIXHFACFx0QAhceKwIXHwICFwwCAXcBAAF3B0ABdwUAAXOwAA==</data>
+					<key>FuncGroup</key>
+					<integer>1</integer>
+					<key>LayoutID</key>
+					<integer>16</integer>
+					<key>WakeConfigData</key>
+					<data>AUcMAgG3DAICFwwCAXcBAAF3B0ABdwUAAXOwAA==</data>
+					<key>WakeVerbReinit</key>
+					<true/>
+				</dict>
+				<dict>
+					<key>AFGLowPowerState</key>
+					<data>AwAAAA==</data>
+					<key>CodecID</key>
+					<integer>283902597</integer>
+					<key>CodecName</key>
 					<string>PIut02 - Realtek ALC285 for ROG-Zephyrus-G14</string>
 					<key>ConfigData</key>
-					<data>AScccAEnHQEBJx6mAScfkAE3HPABNx0AATceAAE3H0ABRxxAAUcdAQFHHhcBRx+QAUcMAgFnHPABZx0AAWceAAFnH0ABdxxBAXcdAQF3HhcBdx+QAYcc8AGHHQABhx4AAYcfQAGXHCABlx0QAZceiwGXHwIBpxzwAacdAAGnHgABpx9AAbcc8AG3HQABtx4AAbcfQAG3DAIB1xzwAdcdAAHXHgAB1x9AAecc8AHnHQAB5x4AAecfQAIXHFACFx0QAhceKwIXHwICFwwC</data>
+					<data>AScccAEnHQEBJx6mAScfkAE3HPABNx0AATceAAE3H0ABRxxAAUcdAQFHHhcBRx+QAUcMAgFnHPABZx0AAWceAAFnH0ABdxxBAXcdAQF3HhcBdx+QAYcc8AGHHQABhx4AAYcfQAGXHCABlx0QAZceiwGXHwIBpxzwAacdAAGnHgABpx9AAbcc8AG3HQABtx4AAbcfQAG3DAIB1xzwAdcdAAHXHgAB1x9AAecc8AHnHQAB5x4AAecfQAIXHFACFx0QAhceKwIXHwICFwwCAgUAEAIEACA=</data>
 					<key>FuncGroup</key>
 					<integer>1</integer>
 					<key>LayoutID</key>
 					<integer>33</integer>
 					<key>WakeConfigData</key>
-					<data>AUcMAgG3DAICFwwC</data>
+					<data>AUcMAgG3DAICFwwCAgUAEAIEACA=</data>
 					<key>WakeVerbReinit</key>
 					<true/>
 				</dict>
@@ -5663,6 +5835,24 @@
 					<integer>99</integer>
 					<key>WakeConfigData</key>
 					<data>AXcMAgIXDAM=</data>
+					<key>WakeVerbReinit</key>
+					<true/>
+				</dict>
+				<dict>
+					<key>AFGLowPowerState</key>
+					<data>AwAAAA==</data>
+					<key>Codec</key>
+					<string>magnaprog - Realtek ALC294 for ASUS ZenBook Pro Duo 15 OLED UX582LR</string>
+					<key>CodecID</key>
+					<integer>283902612</integer>
+					<key>ConfigData</key>
+					<data>ASccIAEnHQEBJx6gAScfkAF3HBABdx0BAXceFwF3H5ABlxxAAZcdEAGXHoEBlx8EAhccMAIXHRACFx4hAhcfBAF3DAICFwwCAZcHIgEnByA=</data>
+					<key>FuncGroup</key>
+					<integer>1</integer>
+					<key>LayoutID</key>
+					<integer>58</integer>
+					<key>WakeConfigData</key>
+					<data>AXcMAgIXDAIBlwciAScHIA==</data>
 					<key>WakeVerbReinit</key>
 					<true/>
 				</dict>
@@ -7003,6 +7193,24 @@
 					<integer>1</integer>
 					<key>LayoutID</key>
 					<integer>18</integer>
+				</dict>
+				<dict>
+					<key>AFGLowPowerState</key>
+					<data>AwAAAA==</data>
+					<key>Codec</key>
+					<string>s121091 - Realtek ALC887-VD for MSI H110M Pro VH</string>
+					<key>CodecID</key>
+					<integer>283904135</integer>
+					<key>ConfigData</key>
+					<data>AUccEAFHHUABRx4RAUcfkQFHDAIBtxwgAbcdQAG3HiEBtx8CAbcMAgGHHDABhx2QAYceoAGHH5ABlxxAAZcdkAGXHoEBlx8CARcc8AEXHQABFx4AARcfQAGnHPABpx0AAaceAAGnH0A=</data>
+					<key>FuncGroup</key>
+					<integer>1</integer>
+					<key>LayoutID</key>
+					<integer>24</integer>
+					<key>WakeConfigData</key>
+					<data>AUcMAgG3DAI=</data>
+					<key>WakeVerbReinit</key>
+					<true/>
 				</dict>
 				<dict>
 					<key>AFGLowPowerState</key>
@@ -8780,6 +8988,24 @@
 					<key>AFGLowPowerState</key>
 					<data>AwAAAA==</data>
 					<key>CodecID</key>
+					<integer>283906408</integer>
+					<key>CodecName</key>
+					<string>ALCS1220A for ROG MAXIMUS XI GENE by Xezun</string>
+					<key>ConfigData</key>
+					<data>AScc8AEnHQABJx4AAScfQAFHHBABRx1AAUceEQFHH5EBRwwCAVccIAFXHRABVx4BAVcfkQFnHDABZx1gAWceAQFnH5EBdxzwAXcdAAF3HgABdx9AAYccQAGHHZABhx6hAYcfkQGXHGABlx1QAZcegQGXHwIBpxxQAacdMAGnHoEBpx+RAbcccAG3HUABtx4hAbcfAgG3DAIB1xzwAdcdAAHXHgAB1x9AAecckAHnHSEB5x5FAecfAQ==</data>
+					<key>FuncGroup</key>
+					<integer>1</integer>
+					<key>LayoutID</key>
+					<integer>12</integer>
+					<key>WakeConfigData</key>
+					<data>AUcMAg==</data>
+					<key>WakeVerbReinit</key>
+					<true/>
+				</dict>
+				<dict>
+					<key>AFGLowPowerState</key>
+					<data>AwAAAA==</data>
+					<key>CodecID</key>
 					<integer>283904768</integer>
 					<key>CodecName</key>
 					<string>GeorgeWan - ALCS1200A for ASROCK-Z490-Steel-Legend</string>
@@ -9107,6 +9333,24 @@
 					<integer>1</integer>
 					<key>LayoutID</key>
 					<integer>21</integer>
+					<key>WakeConfigData</key>
+					<data>AXcMAgFnDAIBlwckAacHJA==</data>
+					<key>WakeVerbReinit</key>
+					<true/>
+				</dict>
+				<dict>
+					<key>AFGLowPowerState</key>
+					<data>AwAAAA==</data>
+					<key>Codec</key>
+					<string>MoeOxygen - Conexant CX8070 (CX11880) for Huawei MateBook X Pro 2021 (MACHD-WFE9Q)</string>
+					<key>CodecID</key>
+					<integer>351346566</integer>
+					<key>ConfigData</key>
+					<data>AXccEAF3HQABdx4XAXcfkQGnHCABpx0AAaceoAGnH5ABlxwwAZcdEAGXHoEBlx8AAWccQAFnHRABZx4hAWcfAAF3DAIBZwwCAZcHJAGnByQ=</data>
+					<key>FuncGroup</key>
+					<integer>1</integer>
+					<key>LayoutID</key>
+					<integer>42</integer>
 					<key>WakeConfigData</key>
 					<data>AXcMAgFnDAIBlwckAacHJA==</data>
 					<key>WakeVerbReinit</key>
@@ -10536,6 +10780,24 @@
 					<key>AFGLowPowerState</key>
 					<data>AwAAAA==</data>
 					<key>Codec</key>
+					<string>Realtek ALC285 for HP EliteBook x360 1040 G8 by Ultimum2000</string>
+					<key>CodecID</key>
+					<integer>283902597</integer>
+					<key>ConfigData</key>
+					<data>AZccAAGXHRABlx6LAZcfAQEnHBABJx0BAScepgEnH5ACFxwgAhcdEAIXHisCFx8BAhcMAgF3HEABdx0BAXceFwF3H5ABRxwwAUcdAQFHHhcBRx+QAUcMAgFHB0ABQ7AAAgUAZQIEAAA=</data>
+					<key>FuncGroup</key>
+					<integer>1</integer>
+					<key>LayoutID</key>
+					<integer>41</integer>
+					<key>WakeConfigData</key>
+					<data>AhcMAgFHDAIBRwdAAUOwAAIFAGUCBAAA</data>
+					<key>WakeVerbReinit</key>
+					<true/>
+				</dict>
+				<dict>
+					<key>AFGLowPowerState</key>
+					<data>AwAAAA==</data>
+					<key>Codec</key>
 					<string>Realtek ALC235 for Lenovo M920x by meloay</string>
 					<key>CodecID</key>
 					<integer>283902517</integer>
@@ -11017,6 +11279,24 @@
 					<true/>
 				</dict>
 				<dict>
+					<key>AFGLowPowerState</key>
+					<data>AwAAAA==</data>
+					<key>CodecID</key>
+					<integer>283902550</integer>
+					<key>Comment</key>
+					<string>fang - Realtek ALC256 (3246) for Xiaomi RedmiBook 13 (TIMI TM1921)</string>
+					<key>ConfigData</key>
+					<data>AScc8AEnHREBJx4RAScfQQE3HPABNx0dATceEQE3H0EBRxwQAUcdDQFHHhcBRx+QAYcc8AGHHREBhx4RAYcfQQGXHDABlx0cAZceoQGXHwIBpxzwAacdEQGnHhEBpx9BAbccMAG3HQUBtx6nAbcfkAHXHEUB1x0bAdceZgHXH0AB5xzwAecdFQHnHhEB5x9BAhccUAIXHRACFx4rAhcfAgFHDAICBQAQAgQAIA==</data>
+					<key>FuncGroup</key>
+					<integer>1</integer>
+					<key>LayoutID</key>
+					<integer>101</integer>
+					<key>WakeConfigData</key>
+					<data>AUcMAg==</data>
+					<key>WakeVerbReinit</key>
+					<true/>
+				</dict>
+				<dict>
 					<key>Codec</key>
 					<string>nikich768 - Realtek ALC256 ASUS-X515JF-EJ012 var2</string>
 					<key>CodecID</key>
@@ -11131,22 +11411,31 @@
 					<true/>
 				</dict>
 				<dict>
-					<key>AFGLowPowerState</key>
-					<data>AwAAAA==</data>
-					<key>Codec</key>
-					<string>ALC287 for Lenovo Legion 7 16ACHg6 by hoaug-tran</string>
 					<key>CodecID</key>
-					<integer>283902599</integer>
+					<integer>283904768</integer>
+					<key>CodecName</key>
+					<string>ALCS1200A for MSI MAG B460 TORPEDO by musatDEV</string>
 					<key>ConfigData</key>
-					<data>ASccQAEnHQEBJx6gAScfkAF3HBABdx0BAXceFwF3H5ABlxwwAZcdEAGXHoEBlx8DAhccIAIXHRACFx4hAhcfAwEnByABlwckAUcMAgIXDAICVwEAAgUACAIESrc=</data>
+					<data>
+					ARcc8AEXHQABFx4AARcfQAFHHBABRx1QAUceEQFHH5EBVxwgAVcdEAFXHgEBVx8BAWcc
+					MAFnHRABZx4BAWcfAQF3HPABdx0AAXceAAF3H0ABhxxAAYcdEQGHHqEBhx+RAZccYAGX
+					HZEBlx6hAZcfkgGnHE8Bpx0QAacegQGnHwEBtxxwAbcdQAG3HiEBtx8CAeccgAHnHREB
+					5x5FAecfAQAXFgMAFxcDABcVAwFHDAIBtwwCAYcHJAGXByQBpwcg
+					</data>
 					<key>FuncGroup</key>
 					<integer>1</integer>
 					<key>LayoutID</key>
-					<integer>16</integer>
+					<integer>81</integer>
 					<key>WakeConfigData</key>
-					<data>AScHIAGXByQBRwwCAhcMAgJXAQACBQAIAgRKtw==</data>
+					<data>
+					ABcWAwAXFwMAFxUDAUcMAgG3DAIBhwckAZcHJAGnByA=
+					</data>
 					<key>WakeVerbReinit</key>
 					<true/>
+					<key>AFGLowPowerState</key>
+					<data>
+					AQAAAA==
+					</data>
 				</dict>
 			</array>
 			<key>IOClass</key>

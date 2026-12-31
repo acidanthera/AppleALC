@@ -78,11 +78,27 @@
 			</dict>
 			<dict>
 				<key>Comment</key>
+				<string>bygadd - Realtek ALC294 for ASUS ROG STRIX G731GT-H7114</string>
+				<key>Id</key>
+				<integer>29</integer>
+				<key>Path</key>
+				<string>layout29.xml.zlib</string>
+			</dict>
+			<dict>
+				<key>Comment</key>
 				<string>narcyzzo - Realtek ALC294 for ASUS UX534FAC</string>
 				<key>Id</key>
 				<integer>44</integer>
 				<key>Path</key>
 				<string>layout44.xml.zlib</string>
+			</dict>
+			<dict>
+				<key>Comment</key>
+				<string>ASUS ZenBook Pro Duo 15 OLED UX582LR</string>
+				<key>Id</key>
+				<integer>58</integer>
+				<key>Path</key>
+				<string>layout58.xml.zlib</string>
 			</dict>
 			<dict>
 				<key>Comment</key>
@@ -169,11 +185,27 @@
 			</dict>
 			<dict>
 				<key>Comment</key>
+				<string>bygadd - Realtek ALC294 for ASUS ROG STRIX G731GT-H7114</string>
+				<key>Id</key>
+				<integer>29</integer>
+				<key>Path</key>
+				<string>Platforms29.xml.zlib</string>
+			</dict>
+			<dict>
+				<key>Comment</key>
 				<string>narcyzzo - Realtek ALC294 for ASUS UX534FAC</string>
 				<key>Id</key>
 				<integer>44</integer>
 				<key>Path</key>
 				<string>Platforms44.xml.zlib</string>
+			</dict>
+			<dict>
+				<key>Comment</key>
+				<string>ASUS ZenBook Pro Duo 15 OLED UX582LR</string>
+				<key>Id</key>
+				<integer>58</integer>
+				<key>Path</key>
+				<string>Platforms58.xml.zlib</string>
 			</dict>
 			<dict>
 				<key>Comment</key>
