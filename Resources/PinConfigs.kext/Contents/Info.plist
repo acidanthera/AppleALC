@@ -30,6 +30,24 @@
 			<array>
 				<dict>
 					<key>AFGLowPowerState</key>
+					<data>AwAAAA==</data>
+					<key>Codec</key>
+					<string>Conexant CX11970 (CX8400) for Huawei MateBook 16 (Ryzen 7 5800H) by brkbrlz16</string>
+					<key>CodecID</key>
+					<integer>351346896</integer>
+					<key>ConfigData</key>
+					<data>AYccQAGHHRABhx4hAYcfAwGHDAIBlxwwAZcdEAGXHoEBlx8DAdccEAHXHQEB1x4XAdcfkQHXDAIBlwck</data>
+					<key>FuncGroup</key>
+					<integer>1</integer>
+					<key>LayoutID</key>
+					<integer>16</integer>
+					<key>WakeConfigData</key>
+					<data>AYcMAgHXDAIBlwck</data>
+					<key>WakeVerbReinit</key>
+					<true/>
+				</dict>
+				<dict>
+					<key>AFGLowPowerState</key>
 					<data>AQAAAA==</data>
 					<key>CodecID</key>
 					<integer>283904151</integer>
