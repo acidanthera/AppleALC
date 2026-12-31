@@ -5824,6 +5824,24 @@
 					<key>AFGLowPowerState</key>
 					<data>AwAAAA==</data>
 					<key>Codec</key>
+					<string>magnaprog - Realtek ALC294 for ASUS ZenBook Pro Duo 15 OLED UX582LR</string>
+					<key>CodecID</key>
+					<integer>283902612</integer>
+					<key>ConfigData</key>
+					<data>ASccIAEnHQEBJx6gAScfkAF3HBABdx0BAXceFwF3H5ABlxxAAZcdEAGXHoEBlx8EAhccMAIXHRACFx4hAhcfBAF3DAICFwwCAZcHIgEnByA=</data>
+					<key>FuncGroup</key>
+					<integer>1</integer>
+					<key>LayoutID</key>
+					<integer>58</integer>
+					<key>WakeConfigData</key>
+					<data>AXcMAgIXDAIBlwciAScHIA==</data>
+					<key>WakeVerbReinit</key>
+					<true/>
+				</dict>
+				<dict>
+					<key>AFGLowPowerState</key>
+					<data>AwAAAA==</data>
+					<key>Codec</key>
 					<string>Damon - Realtek ALC 295 for HP Envy x360 15-bp107tx</string>
 					<key>CodecID</key>
 					<integer>283902613</integer>
