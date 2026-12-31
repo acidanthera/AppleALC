@@ -1,5 +1,30 @@
 AppleALC Changelog
 ==================
+#### v1.9.9
+- Added ALCS1200A layout-id 81 for MSI MAG B460 TORPEDO by musatDev
+- Added ALC897 layout-id 14 for Asus TUF Gaming Z690-Plus WiFi D4 by GeekAudio
+- Added ALC230 layout-id 21 for Lenovo B330-15IKBR (BIOS pin config, no speaker DSP) by maiconjs
+- Added ALCS1220A layout-id 12 for ROG MAXIMUS XI GENE by Xezun
+- Added ALC256 layout-id 101 for Xiaomi RedmiBook 13 (TIMI TM1921) by jxnu2000fang
+- Added Conexant SN6140 codec support with layout-id 11 for Lenovo IdeaPad Slim 5 14AHP10 by Ardaninho
+- Added ALC294 layout-id 29 for ASUS ROG STRIX G731GT-H7114 by bygadd
+- Added ALC285 layout-id 16 for ASUS ROG Zephyrus G16 2024 (GU605MI) by pranshoe
+- Added ALC283 layout-id 99 for Acer Aspire E5-572G by qianzhoushi
+- Fixed ALC235 layout-id 8 combo jack headset audio on Intel NUC 8 by bnqzzdf
+- Improved ALC298 layout-id 11 for Alienware 17 R4 (boot chime volume) by RockJesus
+- Added Intel Lunar Lake-M (0xA828) audio controller and ALC897 layout-id 24 for H3C MegaBook 14 by yuanshuai2017
+- Added CX8070 layout-id 42 for Huawei MateBook X Pro 2021 by MoeOxygen
+- Added ALC285 layout-id 41 for HP EliteBook x360 1040 G8 by Ultimum2000
+- Fixed ALC285 layout-id 33 front speakers on ASUS ROG Zephyrus G14 2022 (clear COEF 0x10 bit 9) by XChikuX
+- Added CX8400/CX11970 layout-id 16 for Huawei MateBook 16 (Ryzen 7 5800H) by brkbrlz16
+- Added Intel Alder Lake-N (0x54C8) audio controller by X1mper
+- Added ALC269 layout-id 269 for Clevo NH50RA (Hasee Z7M-CT5NA) by Tang1124
+- Added ALC887 layout-id 24 for MSI H110M Pro VH by s121091
+- Updated 400 Series (0x06C8) audio controller to use 9D70 on laptops by magnaprog
+- Added ALC294 layout-id 58 for ASUS ZenBook Pro Duo 15 OLED UX582LR by magnaprog
+- Added ALC287 layout-id 16 for Lenovo Legion 7 16ACHg6 by hoaug-tran
+- Added ALC888 layout-id 30 for Acer Aspire 5920G (ALC888S) by SlightlySuperior94
+
 #### v1.9.8
 - Added ALC255/ALC3234 layout-id 89 for Dell OptiPlex 3060 MFF by Lorys89
 - Added ALC298 layout-id 98 for Lenovo Yoga 9 15IMH5 by sunbo
