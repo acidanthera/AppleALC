@@ -241,8 +241,8 @@ void AlcEnabler::updateProperties() {
 			}
 
 			if (!enableHdaVerbs) {
-				DBGLOG("alc", "no verb support requested, disabling");
-				ADDPR(kextList)[KextIdIOHDAFamily].switchOff();
+				DBGLOG("alc", "no verb support requested, keeping IOHDAFamily hook");
+				// When alcverbs is not enabled, keep the IOHDAFamily patch in place to support the executeVerb hook.
 			}
 
 			if (enableAlcDelay) {
@@ -384,6 +384,20 @@ bool AlcEnabler::AppleHDAController_start(IOService* service, IOService* provide
 
 IOReturn AlcEnabler::IOHDACodecDevice_executeVerb(void *hdaCodecDevice, uint16_t nid, uint16_t verb, uint16_t param, unsigned int *output, bool waitForSuccess)
 {
+#ifdef HAVE_ANALOG_AUDIO
+	if (nid == 0x19 && verb == 0x707 && !(param & 0x20)) {
+		// ALC256 layout 18: AppleHDA clears IN_EN on node 0x19 when the input
+		// path idles, floating the TRRS combo-jack ground and distorting
+		// headphone audio; restore IN_EN while preserving the VREF bits.
+		auto ci = callbackAlc->codecs[0];
+		if (ci->vendor == 0x10EC && ci->codec == 0x0256 && 
+			callbackAlc->controllers[ci->controller]->layout == 18) {
+			DBGLOG("alc", "ALC256 Layout 18 quirk: node 0x19 PIN_IN forced, 0x%02X -> 0x%02X", param, param | 0x20);
+			param |= 0x20;
+		}
+	}
+#endif
+
 	if (verb & 0xff0) {
 		// 12 bit verb
 		DBGLOG("alc", "IOHDACodecDevice::executeVerb with parameters nid = 0x%02X, verb = 0x%03X, param = 0x%02X", nid, verb, param);
