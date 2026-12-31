@@ -7291,6 +7291,24 @@
 				<dict>
 					<key>AFGLowPowerState</key>
 					<data>AwAAAA==</data>
+					<key>Codec</key>
+					<string>ALC888S for Acer Aspire 5920G by SlightlySuperior94</string>
+					<key>CodecID</key>
+					<integer>283904136</integer>
+					<key>ConfigData</key>
+					<data>AUccYAFHHRABRx4hAUcfAAFHDAIBVxwQAVcdAQFXHhMBVx+QAVcMAgF3HPABdx0RAXceEQF3H0EBhxxQAYcdkAGHHqEBhx8BAYcHJAGnHDABpx0QAacegQGnHwEBlxxAAZcdAQGXHqABlx+QAeccMAHnHREB5x5FAecfAAIFAAcCBDBQ</data>
+					<key>FuncGroup</key>
+					<integer>1</integer>
+					<key>LayoutID</key>
+					<integer>30</integer>
+					<key>WakeConfigData</key>
+					<data>AUcMAgFXDAICBQAHAgQwUAGHByQ=</data>
+					<key>WakeVerbReinit</key>
+					<true/>
+				</dict>
+				<dict>
+					<key>AFGLowPowerState</key>
+					<data>AwAAAA==</data>
 					<key>CodecID</key>
 					<integer>283904137</integer>
 					<key>Comment</key>

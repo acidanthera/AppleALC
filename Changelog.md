@@ -9,6 +9,7 @@ AppleALC Changelog
 - Added ALC897 layout-id 97 for Asus B560M TUF Gaming Plus (7.1/5.1.2 surround) by hoangtu92
 - Added ALCS1220A layout-id 88 for MSI MPG Z390 Gaming Pro Carbon AC by TahsinFaiyaz30
 - Added ALC289 layout-id 13 pin config for node 0x17 (XPS 15 9500 woofers) by MAXZVER
+- Added ALC888 layout-id 30 for Acer Aspire 5920G (ALC888S) by SlightlySuperior94
 
 #### v1.9.7
 - Added ALC897 layout-id 31 for MSI X670E Gaming WIFI by yandong31
