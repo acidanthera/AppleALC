@@ -8,13 +8,21 @@
 			<array>
 				<integer>283904768</integer>
 			</array>
-			<key>PathMapID</key>
-			<integer>81</integer>
+			<key>Headphone</key>
+			<dict/>
 			<key>Inputs</key>
 			<array>
 				<string>Mic</string>
 				<string>LineIn</string>
 			</array>
+			<key>IntSpeaker</key>
+			<dict/>
+			<key>LineIn</key>
+			<dict/>
+			<key>LineOut</key>
+			<dict/>
+			<key>Mic</key>
+			<dict/>
 			<key>Outputs</key>
 			<array>
 				<string>Headphone</string>
@@ -22,17 +30,9 @@
 				<string>LineOut</string>
 				<string>SPDIFOut</string>
 			</array>
-			<key>Mic</key>
-			<dict/>
-			<key>Headphone</key>
-			<dict/>
-			<key>IntSpeaker</key>
-			<dict/>
-			<key>LineOut</key>
-			<dict/>
+			<key>PathMapID</key>
+			<integer>81</integer>
 			<key>SPDIFOut</key>
-			<dict/>
-			<key>LineIn</key>
 			<dict/>
 		</dict>
 	</array>
