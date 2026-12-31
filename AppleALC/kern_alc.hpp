@@ -240,10 +240,16 @@ private:
 	static void platformLoadCallback(uint32_t requestTag, kern_return_t result, const void *resourceData, uint32_t resourceDataLength, void *context);
 
 	/**
-	 *  Trampolines to original ResourceLoad invocations
+	 *  Hooked AppleHDA_zlib_uncompress to diagnose decompression buffer exhaustion
+	 */
+	static int zlibUncompress(uint8_t *dest, unsigned long *destLen, const uint8_t *source, unsigned long sourceLen);
+
+	/**
+	 *  Trampolines to original ResourceLoad and zlib invocations
 	 */
 	mach_vm_address_t orgLayoutLoadCallback {0};
 	mach_vm_address_t orgPlatformLoadCallback {0};
+	mach_vm_address_t orgZlibUncompress {0};
 
 	/**
 	 *  Supported resource types
@@ -299,10 +305,23 @@ private:
 	OSDictionary *unserializeCodecDictionary(const uint8_t *data, uint32_t dataLength);
 	
 	/**
-	 * Layout ID override
+	 * Layout ID override and analog AppleHDA layout tracking
 	 */
 	bool layoutIdIsOverridden {false};
 	uint32_t layoutIdOverride {0};
+	uint32_t analogAppleLayout {0};
+
+	/**
+	 * zlib Z_BUF_ERROR status code
+	 */
+	static constexpr int ZlibBufError {-5};
+
+	/**
+	 * Last substituted compressed layout/platform resources and analog layout ID
+	 */
+	const uint8_t *lastLayoutResource {nullptr};
+	const uint8_t *lastPlatformResource {nullptr};
+	uint32_t lastAnalogLayout {0};
 	
 	/**
 	 * AppleHDA uses zlib
