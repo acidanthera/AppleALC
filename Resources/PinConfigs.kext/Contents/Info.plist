@@ -11446,6 +11446,26 @@
 					<key>WakeVerbReinit</key>
 					<true/>
 				</dict>
+				<dict>
+					<key>AFGLowPowerState</key>
+					<data>AwAAAA==</data>
+					<key>Alc256HpDepop</key>
+					<true/>
+					<key>Codec</key>
+					<string>akwangl - Realtek ALC256 for RedmiBook Pro 15S</string>
+					<key>CodecID</key>
+					<integer>283902550</integer>
+					<key>ConfigData</key>
+					<data>ASccEAEnHQEBJx6gAScfkAFHHCABRx0BAUceFwFHH5ABlxwwAZcdEAGXHosBlx8CAhccUAIXHRACFx4rAhcfAgFHDAICFwwCAZcHJQIXCIMCBQAQAgQAIAIFAEUCBNSJAgUAGwIEDGsCBQBJAgQBSQ==</data>
+					<key>FuncGroup</key>
+					<integer>1</integer>
+					<key>LayoutID</key>
+					<integer>26</integer>
+					<key>WakeConfigData</key>
+					<data>AUcMAgIXDAIBlwclAhcIgwIFABACBAAgAgUARQIE1IkCBQAbAgQMawIFAEkCBAFJ</data>
+					<key>WakeVerbReinit</key>
+					<true/>
+				</dict>
 			</array>
 			<key>IOClass</key>
 			<string>AppleALC</string>

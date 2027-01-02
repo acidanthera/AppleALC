@@ -470,6 +470,22 @@ private:
 	 *  Current NVIDIA device-id patch to use
 	 */
 	size_t currentFreeNvidiaDeviceId = 0;
+
+#ifdef HAVE_ANALOG_AUDIO
+	/**
+	 *  Target IOHDACodecDevice instance for ALC256 layout 26 depop sequence
+	 */
+	void *alc256CodecDevice {nullptr};
+
+	/**
+	 *  Track ALC256 node 0x21 mute/pin state for Linux-style depop sequencing
+	 */
+	bool alc256HpMuted {true};
+	bool alc256HpPinEnabled {false};
+	bool alc256HpPendingUnmute {false};
+	bool alc256HpStateSynced {false};
+	uint16_t alc256HpPendingUnmuteParam {0xb000};
+#endif
 };
 
 #endif /* kern_alc_hpp */

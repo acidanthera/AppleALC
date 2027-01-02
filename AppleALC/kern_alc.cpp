@@ -241,8 +241,7 @@ void AlcEnabler::updateProperties() {
 			}
 
 			if (!enableHdaVerbs) {
-				DBGLOG("alc", "no verb support requested, disabling");
-				ADDPR(kextList)[KextIdIOHDAFamily].switchOff();
+				DBGLOG("alc", "no verb support requested, keeping IOHDAFamily hook for codec depop");
 			}
 
 			if (enableAlcDelay) {
@@ -391,6 +390,94 @@ IOReturn AlcEnabler::IOHDACodecDevice_executeVerb(void *hdaCodecDevice, uint16_t
 		// 4 bit verb
 		DBGLOG("alc", "IOHDACodecDevice::executeVerb with parameters nid = 0x%02X, verb = 0x%X, param = 0x%04X", nid, verb, param);
 	}
+#ifdef HAVE_ANALOG_AUDIO
+	if (callbackAlc && hdaCodecDevice == callbackAlc->alc256CodecDevice) {
+		auto origExecuteVerb = FunctionCast(IOHDACodecDevice_executeVerb, callbackAlc->orgIOHDACodecDevice_executeVerb);
+		auto updateCoef46 = [&](uint16_t mask, uint16_t value) {
+			unsigned int coefVal = 0;
+			if (origExecuteVerb(hdaCodecDevice, 0x20, 0x500, 0x46, &coefVal, true) == kIOReturnSuccess &&
+				origExecuteVerb(hdaCodecDevice, 0x20, 0xc00, 0x00, &coefVal, true) == kIOReturnSuccess) {
+				if ((static_cast<uint16_t>(coefVal) & mask) != value) {
+					uint16_t newVal = (static_cast<uint16_t>(coefVal) & ~mask) | value;
+					origExecuteVerb(hdaCodecDevice, 0x20, 0x500, 0x46, &coefVal, true);
+					origExecuteVerb(hdaCodecDevice, 0x20, 0x400, newVal, &coefVal, true);
+				}
+			}
+		};
+		auto ensureHpMuted = [&](bool sleepAfterMute) {
+			if (!callbackAlc->alc256HpMuted || !callbackAlc->alc256HpStateSynced) {
+				unsigned int tmpOut = 0;
+				origExecuteVerb(hdaCodecDevice, 0x21, 0x3, 0xb080, &tmpOut, true);
+				callbackAlc->alc256HpMuted = true;
+				callbackAlc->alc256HpStateSynced = true;
+				if (sleepAfterMute)
+					IOSleep(75);
+			}
+		};
+
+		if (nid == 0x21 && verb == 0x3 && (param & 0x8000)) {
+			bool mute = (param & 0x0080) != 0;
+			if (!mute && !callbackAlc->alc256HpPinEnabled) {
+				// Defer unmuting 0x21 until after PIN_OUT is enabled and settled (Linux alc_hp_enable_unmute)
+				callbackAlc->alc256HpPendingUnmute = true;
+				callbackAlc->alc256HpPendingUnmuteParam = param;
+				if (output)
+					*output = 0;
+				return kIOReturnSuccess;
+			}
+			callbackAlc->alc256HpMuted = mute;
+			callbackAlc->alc256HpStateSynced = true;
+			if (mute)
+				callbackAlc->alc256HpPendingUnmute = false;
+			IOReturn ret = origExecuteVerb(hdaCodecDevice, nid, verb, param, output, waitForSuccess);
+			if (ret == kIOReturnSuccess && mute)
+				IOSleep(75);
+			return ret;
+		}
+
+		if (nid == 0x21 && verb == 0x707) {
+			bool enablePin = (param & 0x40) != 0;
+			if (!enablePin) {
+				// Linux alc_hp_mute_disable + alc256_shutup: mute 0x21 and set COEF 0x46 0x3000 before clearing PIN_CTL
+				ensureHpMuted(true);
+				updateCoef46(0x3000, 0x3000);
+				callbackAlc->alc256HpPinEnabled = false;
+				callbackAlc->alc256HpPendingUnmute = false;
+				IOReturn ret = origExecuteVerb(hdaCodecDevice, nid, verb, param, output, waitForSuccess);
+				if (ret == kIOReturnSuccess)
+					IOSleep(75);
+				return ret;
+			}
+			// Linux alc_hp_enable_unmute + alc256_init: ensure muted before enabling PIN_OUT, then clear COEF 0x46 0x3000 and unmute
+			ensureHpMuted(false);
+			IOReturn ret = origExecuteVerb(hdaCodecDevice, nid, verb, param, output, waitForSuccess);
+			if (ret == kIOReturnSuccess) {
+				callbackAlc->alc256HpPinEnabled = true;
+				IOSleep(75);
+				updateCoef46(0x3000, 0x0000);
+				if (callbackAlc->alc256HpPendingUnmute) {
+					unsigned int tmpOut = 0;
+					callbackAlc->alc256HpPendingUnmute = false;
+					origExecuteVerb(hdaCodecDevice, 0x21, 0x3, callbackAlc->alc256HpPendingUnmuteParam, &tmpOut, true);
+					callbackAlc->alc256HpMuted = false;
+					IOSleep(75);
+				}
+			}
+			return ret;
+		}
+
+		if ((nid == 0x21 || nid == 0x03 || nid == 0x01) && verb == 0x705 && param == 0x03) {
+			ensureHpMuted(true);
+			if (callbackAlc->alc256HpPinEnabled) {
+				unsigned int tmpOut = 0;
+				updateCoef46(0x3000, 0x3000);
+				origExecuteVerb(hdaCodecDevice, 0x21, 0x707, 0x00, &tmpOut, true);
+				callbackAlc->alc256HpPinEnabled = false;
+				IOSleep(75);
+			}
+		}
+	}
+#endif
 	return FunctionCast(IOHDACodecDevice_executeVerb, callbackAlc->orgIOHDACodecDevice_executeVerb)(hdaCodecDevice, nid, verb, param, output, waitForSuccess);
 }
 
@@ -688,6 +775,8 @@ IOReturn AlcEnabler::performPowerChange(IOService *hdaDriver, uint32_t from, uin
 					hdaCodec->setProperty("alc-sleep-status", kOSBooleanTrue);
 				} else if (sleep && (to == ALCAudioDeviceIdle || to == ALCAudioDeviceActive)) {
 					DBGLOG("alc", "power change %s at %s forcing wake verbs", safeString(hdaDriver->getName()), safeString(hdaCodec->getName()));
+					callbackAlc->alc256HpStateSynced = false;
+					callbackAlc->alc256HpPendingUnmute = false;
 					auto forceRet = FunctionCast(initializePinConfig, callbackAlc->orgInitializePinConfig)(hdaCodec, hdaCodec);
 					SYSLOG_COND(forceRet != kIOReturnSuccess, "alc", "power change %s at %s forcing wake returned %08X",
 								safeString(hdaDriver->getName()), safeString(hdaCodec->getName()), forceRet);
@@ -750,6 +839,22 @@ void AlcEnabler::patchPinConfig(IOService *hdaCodec, IORegistryEntry *configDevi
 						currCodec->unsigned32BitValue() != analogCodec || currLayout->unsigned32BitValue() != analogLayout) {
 						// Not analog or wrong entry.
 						continue;
+					}
+
+					auto depopFlag = OSDynamicCast(OSBoolean, config->getObject("Alc256HpDepop"));
+					if (depopFlag && depopFlag->getValue()) {
+						hdaCodec->setProperty("alc-alc256-hp-depop", kOSBooleanTrue);
+						alc256CodecDevice = nullptr;
+						alc256HpStateSynced = false;
+						IORegistryEntry *codecEntry = hdaCodec;
+						while (codecEntry) {
+							if (codecEntry->metaCast("IOHDACodecDevice")) {
+								alc256CodecDevice = codecEntry;
+								break;
+							}
+							codecEntry = codecEntry->getParentEntry(gIOServicePlane);
+						}
+						DBGLOG("alc", "enabled ALC256 HP depop sequence on codec device " PRIKADDR, CASTKADDR(alc256CodecDevice));
 					}
 
 					auto newConfigCollection = config->copyCollection();
